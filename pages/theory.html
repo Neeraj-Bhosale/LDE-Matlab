@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theory | LDE Solver</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+
+            <div class="logo-section">
+
+                <div class="pcce-logo-container">
+                    <img src="../assets/pccoe.png" alt="PCCOE Logo" class="pcce-logo-img">
+
+                    <div class="pcce-logo-text">
+                        <span class="main">APPLIED SCIENCES & HUMANITIES</span>
+                        <span class="sub">Pimpri Chinchwad College of Engineering</span>
+                    </div>
+                </div>
+
+                <div class="header-divider"></div>
+
+                <div class="virtual-labs-logo">
+                    <i class="fas fa-flask"></i>
+                    <h1>Virtual <span>Lab</span></h1>
+                </div>
+
+            </div>
+
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Welcome, Student</span>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- Sidebar  -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="aim.html" class="nav-item">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Aim</span>
+                </a>
+                <a href="theory.html" class="nav-item active">
+                    <i class="fas fa-book"></i>
+                    <span>Theory</span>
+                </a>
+                <a href="pre-test.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Pre-test</span>
+                </a>
+                <a href="simulation.html" class="nav-item">
+                    <i class="fas fa-desktop"></i>
+                    <span>Simulation</span>
+                </a>
+                <a href="post-test.html" class="nav-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Post-test</span>
+                </a>
+                <a href="reference.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>References</span>
+                </a>
+                <a href="contributors.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Contributors</span>
+                </a>
+                <a href="feedback.html" class="nav-item">
+                    <i class="fas fa-comment-alt"></i>
+                    <span>Feedback</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- theory Content -->
+        <main class="container home-content">
+
+            <div class="content-header">
+                <h2>Theory</h2>
+                <p>Linear Differential Equations</p>
+            </div>
+
+            <div class="theory-content">
+
+                <section class="theory-section">
+                    <p>
+                        A <strong>linear differential equation</strong> is an equation that involves one or more derivatives
+                         of a dependent variable with respect to an independent variable.<br>
+                         A differential equation is said to be of:
+                        <ul>
+                        <li><strong>First order</strong> if the highest derivative involved is the first derivative.</li>
+                        <li><strong>First degree</strong> if the highest derivative appears only to the first power.</li>
+                        </ul>
+                    </p>
+
+                    <p>
+                        A first order first degree linear differential equation is one in which the 
+                        dependent variable y and its first derivative dy/dx occur linearly, that is,
+                         they are not multiplied together and do not have powers greater than one.
+                    </p>
+                </section>
+
+                <section class="theory-section">
+                    <h3>General Form</h3>
+
+                    <p>
+                       <strong>dy/dx + P(x)y = Q(x)</strong>
+                    </p>
+
+                    <p>
+                       Here, P(x) and Q(x) are functions of the independent variable x.
+                    </p>
+
+                    <p><strong>Such equations cannot generally be solved by simple integration.
+                    However, they can be solved by a special technique known as the Integrating Factor
+                    Method.</strong><br>
+                    The idea of the integrating factor method is to multiply the given equation by a
+                    suitable function (called the integrating factor) so that the left-hand side becomes
+                    the derivative of a product, which can then be easily integrated.<br>
+                    Linear differential equations of this type occur frequently in engineering 
+                    and science, such as in problems related to population growth, radioactive decay,
+                    electrical circuits, heat conduction, and fluid mechanics.
+                    </p>
+                
+                </section>
+
+                <section class="theory-section">
+                    <h3>Integrating Factor Method</h3>
+
+                    <p>
+                        The integrating factor method is a technique to solve first-order linear ordinary
+                        differential equations (ODEs) of the form dy/dx + P(x)y = Q(x). 
+                        By multiplying the entire equation by a specific function, 
+                        , the left-hand side becomes a total derivative 
+                        , making the equation integrable.
+                    </p>
+
+                </section>
+
+                <section class="theory-section">
+                    <h3>Steps to solve by Integrating Factor Method</h3>
+
+                    <ol>
+                        <li>Write the equation in standard form: dy/dx + P(x)y = Q(x)</li>
+                        <li>Identify the functions P(x) and Q(x).</li>
+                        <li> Calculate the integrating factor: <strong>IF = e∫P(x)dx</strong></li>
+                        <li>Multiply the entire equation by the integrating factor.</li>
+                        <li>Integrate both sides with respect to x.</li>
+                        <li>Divide by the integrating factor to obtain the general solution.</li>
+                    </ol>
+                </section>
+
+                <section class="theory-section">
+                    <h3>Examples by Integrating Factor Method</h3>
+    <div class="example">
+        <p class="formula">Example 1 – Basic exponential</p>
+        <p><strong>Solve:</strong> <span class="math">dy/dx + 2y = eˣ</span></p>
+        <pre>
+Step 1: Standard form ✓ (P=2, Q=eˣ)
+Step 2: ∫P dx = ∫2 dx = 2x  →  μ = e^(2x)
+Step 3: Multiply: e^(2x) dy/dx + 2e^(2x) y = e^(3x)
+Step 4: Left side = d/dx[ e^(2x) y ]
+Step 5: Integrate: e^(2x) y = ∫ e^(3x) dx = (1/3)e^(3x) + C
+Step 6: y = e^(-2x) [ (1/3)e^(3x) + C ] = (1/3)eˣ + C e^(-2x)
+        </pre>
+        <p><strong>General solution:</strong> <span class="math">y = ⅓ eˣ + C e⁻²ˣ</span></p>
+    </div>
+                    
+
+                    <p class="formula">Example 2 – Variable coefficient (x>0)</p>
+        <p><strong>Solve:</strong> <span class="math">dy/dx - (2/x) y = x² cos x</span></p>
+        <pre>
+Step 1: P(x) = -2/x , Q(x) = x² cos x
+Step 2: ∫P dx = ∫ -2/x dx = -2 ln|x| = ln(x⁻²)  →  μ = x⁻²
+Step 3: Multiply: x⁻² dy/dx - 2x⁻³ y = cos x
+Step 4: Left side = d/dx[ x⁻² y ]
+Step 5: Integrate: x⁻² y = ∫ cos x dx = sin x + C
+Step 6: y = x² (sin x + C) = x² sin x + C x²
+        </pre>
+        <p><strong>General solution:</strong> <span class="math">y = x² sin x + C x²</span></p>
+    </div>
+
+                <p class="formula">Example 3 – With initial condition</p> 
+                        <p><strong>Solve IVP:</strong> <span class="math">dy/dx + y tan x = sec x ,   y(0)=1</span></p>
+        <pre>
+Step 1: P = tan x , Q = sec x
+Step 2: ∫ tan x dx = ln|sec x|  →  μ = sec x
+Step 3: Multiply: sec x dy/dx + sec x tan x y = sec² x
+Step 4: Left side = d/dx[ y sec x ]
+Step 5: Integrate: y sec x = ∫ sec² x dx = tan x + C
+Step 6: y = cos x (tan x + C) = sin x + C cos x
+
+Apply y(0)=1: 1 = sin 0 + C·cos 0  →  C = 1
+∴ Particular solution: y = sin x + cos x
+        </pre>
+        <p><strong>Particular solution:</strong> <span class="math">y = sin x + cos x</span></p>
+    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Virtual Labs © 2025 | Applied Sciences & Humanities Department |
+            <strong>Pimpri Chinchwad College of Engineering</strong>
+        </p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrating Factor Method | Step-by-Step ODE Solver</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo-section">
+            <div class="pcce-logo-container">
+                <img src="../assets/pccoe.png" alt="PCCOE Logo" class="pcce-logo-img">
+                <div class="pcce-logo-text">
+                        <span class="main">APPLIED SCIENCES & HUMANITIES</span>
+                        <span class="sub">Pimpri Chinchwad College of Engineering</span>
+                </div>
+            </div>
+            <div class="virtual-labs-logo">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h2>Integrating Factor Lab</h2>
+            </div>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-user-graduate"></i>
+            <span>Student</span>
+        </div>
+    </div>
+</header>
+
+<div class="page-wrapper">
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="aim.html" class="nav-item active">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Aim</span>
+                </a>
+                <a href="theory.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Theory</span>
+                </a>
+                <a href="pre-test.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Pre-test</span>
+                </a>
+                <a href="simulation.html" class="nav-item">
+                    <i class="fas fa-desktop"></i>
+                    <span>Simulation</span>
+                </a>
+                <a href="post-test.html" class="nav-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Post-test</span>
+                </a>
+                <a href="reference.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>References</span>
+                </a>
+                <a href="contributors.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Contributors</span>
+                </a>
+                <a href="feedback.html" class="nav-item">
+                    <i class="fas fa-comment-alt"></i>
+                    <span>Feedback</span>
+                </a>
+            </nav>
+    </aside>
+
+    <main class="container home-content">
+        <div class="content-header">
+            <h2><i class="fas fa-waveform"></i> Integrating Factor Method Solver</h2>
+            <p>Solve first-order linear ODEs: <strong>dy/dx + P(x)·y = Q(x)</strong> — step by step</p>
+        </div>
+
+        <div class="simulation-content">
+            <!-- Input area -->
+            <div class="input-panel">
+                <h3><i class="fas fa-pen-alt"></i> Enter the ODE in standard form</h3>
+                <div class="form-group">
+                    <label for="pFunction">P(x) :</label>
+                    <input type="text" id="pFunction" placeholder="e.g., 2, x, 1/x, tan(x)" value="2">
+                    <small>coefficient of y</small>
+                </div>
+                <div class="form-group">
+                    <label for="qFunction">Q(x) :</label>
+                    <input type="text" id="qFunction" placeholder="e.g., e^x, x^2, sin(x)" value="e^x">
+                    <small>right-hand side function</small>
+                </div>
+                <div class="form-group">
+                    <label for="pFunction">Integrating Factor :</label>
+                    <input type="text" id="pFunction" placeholder="e.g., 2, x, 1/x, tan(x)" value="2">
+                </div>
+                <div class="equation-preview">
+                    <strong>Equation:</strong>  dy/dx + <span id="previewP">2</span> · y = <span id="previewQ">e^x</span>
+                </div>
+                <div class="form-group">
+                    <label for="initialCond">Optional initial condition y(x₀) = y₀ :</label>
+                    <input type="text" id="initialCond" placeholder="e.g., y(0)=1  (leave empty for general solution)">
+                </div>
+                <button class="solve-btn" id="solveBtn"><i class="fas fa-calculator"></i> Hint</button>
+                <div id="errorMsg" class="error-msg"></div>
+            </div>
+
+            <!-- Step-by-step solution container -->
+            <div id="solutionContainer" style="display: none;">
+                <div class="step-card" id="step1">
+                    <div class="step-title">🔹 Step 1: Identify P(x) and Q(x)</div>
+                    <div id="step1Content"></div>
+                </div>
+                <div class="step-card" id="step2">
+                    <div class="step-title">🔹 Step 2: Compute Integrating Factor μ(x) = e<sup>∫P dx</sup></div>
+                    <div id="step2Content"></div>
+                </div>
+                <div class="step-card" id="step3">
+                    <div class="step-title">🔹 Step 3: Multiply the ODE by μ(x)</div>
+                    <div id="step3Content"></div>
+                </div>
+                <div class="step-card" id="step4">
+                    <div class="step-title">🔹 Step 4: Recognize left side as derivative of (μ·y)</div>
+                    <div id="step4Content"></div>
+                </div>
+                <div class="step-card" id="step5">
+                    <div class="step-title">🔹 Step 5: Integrate both sides</div>
+                    <div id="step5Content"></div>
+                </div>
+                <div class="step-card" id="step6">
+                    <div class="step-title">🔹 Step 6: Solve for y</div>
+                    <div id="step6Content"></div>
+                </div>
+                <div class="result-box" id="finalResult">
+                    <div class="step-title">✅ Final Solution</div>
+                    <div id="finalAnswer" class="final-answer"></div>
+                </div>
+            </div>
+
+            <div class="note-box" style="background:#e6f7e6; padding:1rem; border-radius:16px; margin-top:1.5rem;">
+                <i class="fas fa-lightbulb"></i> <strong>Tips:</strong> Use standard math notation: <code>e^x, sin(x), 1/x, x^2</code>. For initial condition, write like <code>y(0)=1</code>. The solver shows each algebraic manipulation.
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p>Integrating Factor Virtual Lab | Applied Mathematics | PCCOE © 2025</p>
+</footer>
+
+<script>
+    // Simple symbolic integration/display (using math.js would be heavy, we do pattern-based)
+    // For demo, we evaluate using JavaScript's math and show steps with expressions.
+    // Since we need to show ∫P dx symbolically, we use a small helper to get antiderivative string and numeric.
+    
+    // Helper to parse function string into evaluable JS and symbolic antiderivative (for common forms)
+    function getIntegralInfo(expr, varName = 'x') {
+        // Try to return { antiderivative: string, evalIntegral: function(val) }
+        // For simplicity, we handle: constants, x^n, e^x, 1/x, sin, cos, tan
+        expr = expr.trim();
+        // constant
+        if (!isNaN(parseFloat(expr)) && isFinite(expr)) {
+            let c = parseFloat(expr);
+            return { antiderivative: `${c}*x`, evalIntegral: (x) => c*x, type: 'poly' };
+        }
+        // e^x
+        if (expr === 'e^x' || expr === 'exp(x)') {
+            return { antiderivative: 'e^x', evalIntegral: (x) => Math.exp(x), type: 'exp' };
+        }
+        // 1/x
+        if (expr === '1/x') {
+            return { antiderivative: 'ln|x|', evalIntegral: (x) => Math.log(Math.abs(x)), type: 'log' };
+        }
+        // sin(x)
+        if (expr === 'sin(x)') {
+            return { antiderivative: '-cos(x)', evalIntegral: (x) => -Math.cos(x), type: 'sin' };
+        }
+        // cos(x)
+        if (expr === 'cos(x)') {
+            return { antiderivative: 'sin(x)', evalIntegral: (x) => Math.sin(x), type: 'cos' };
+        }
+        // tan(x)
+        if (expr === 'tan(x)') {
+            return { antiderivative: 'ln|sec(x)|', evalIntegral: (x) => Math.log(Math.abs(1/Math.cos(x))), type: 'tan' };
+        }
+        // x^n (simple)
+        let match = expr.match(/^x\^(-?\d+)$|^x\^(\d+)$|^x$/);
+        if (match) {
+            let pow = 1;
+            if (expr === 'x') pow = 1;
+            else if (match[1]) pow = parseInt(match[1]);
+            else if (match[2]) pow = parseInt(match[2]);
+            if (pow === -1) return { antiderivative: 'ln|x|', evalIntegral: (x) => Math.log(Math.abs(x)), type: 'log' };
+            let newPow = pow + 1;
+            let coeff = `1/${newPow}`;
+            return { antiderivative: `${coeff} * x^${newPow}`, evalIntegral: (x) => Math.pow(x, newPow) / newPow, type: 'poly' };
+        }
+        // default fallback: numeric integration placeholder
+        return { antiderivative: `∫(${expr}) dx`, evalIntegral: (x) => 0, type: 'unknown' };
+    }
+    
+    // Evaluate a function string at given x
+    function evaluateFunction(fstr, x) {
+        // Replace e^x with Math.exp(x), etc.
+        let expr = fstr.replace(/e\^x/g, 'Math.exp(x)').replace(/e\^\(x\)/g, 'Math.exp(x)');
+        expr = expr.replace(/sin\(x\)/g, 'Math.sin(x)').replace(/cos\(x\)/g, 'Math.cos(x)');
+        expr = expr.replace(/tan\(x\)/g, 'Math.tan(x)').replace(/ln\(/g, 'Math.log(');
+        try {
+            let fn = new Function('x', 'return ' + expr);
+            return fn(x);
+        } catch(e) {
+            return NaN;
+        }
+    }
+    
+    // Symbolic product and integration display
+    function formatIntegral(expr) {
+        return `∫ ${expr} dx`;
+    }
+    
+    // Main solver
+    document.getElementById('solveBtn').addEventListener('click', () => {
+        let Pstr = document.getElementById('pFunction').value.trim();
+        let Qstr = document.getElementById('qFunction').value.trim();
+        let initCond = document.getElementById('initialCond').value.trim();
+        const errorDiv = document.getElementById('errorMsg');
+        errorDiv.style.display = 'none';
+        
+        if (!Pstr || !Qstr) {
+            errorDiv.textContent = "Please enter both P(x) and Q(x).";
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        // Update preview
+        document.getElementById('previewP').innerText = Pstr;
+        document.getElementById('previewQ').innerText = Qstr;
+        
+        // Get integral info for P
+        let intInfo = getIntegralInfo(Pstr);
+        let muExpr = `e^( ${intInfo.antiderivative} )`;
+        let muSymbolic = `exp( ${intInfo.antiderivative} )`;
+        
+        // Compute mu(x) as a function for later integration of mu*Q
+        function muFunc(x) {
+            let integralVal = intInfo.evalIntegral(x);
+            return Math.exp(integralVal);
+        }
+        
+        // Build step-by-step HTML
+        let step1Html = `<div class="math-expression">P(x) = ${Pstr} &nbsp;&nbsp;|&nbsp;&nbsp; Q(x) = ${Qstr}</div>`;
+        let step2Html = `<div>μ(x) = e<sup>∫P dx</sup> = e<sup>${intInfo.antiderivative}</sup> = ${muExpr}</div>`;
+        
+        // Step 3: multiply ODE by μ
+        let step3Html = `<div>${muExpr} · dy/dx + ${muExpr}·${Pstr}·y = ${muExpr}·${Qstr}</div>`;
+        step3Html += `<div class="math-expression">Note: d/dx [ μ·y ] = μ·dy/dx + μ·P·y</div>`;
+        
+        let step4Html = `<div>Left side becomes d/dx( y · ${muExpr} )</div>`;
+        step4Html += `<div>So: d/dx( y·${muExpr} ) = ${muExpr}·${Qstr}</div>`;
+        
+        // Step 5: integrate both sides
+        // Need ∫ μ·Q dx
+        let integrand = `${muExpr}·${Qstr}`;
+        // We'll compute numeric integral placeholder for general solution
+        // But we can show symbolic integration for common cases.
+        // For display we show ∫ μQ dx generically, but we will compute using numeric integration for final expression?
+        // Better: show the antiderivative symbolically using another helper.
+        let muQintegralInfo = { antiderivative: `∫( ${muExpr}·${Qstr} ) dx` };
+        // Attempt symbolic product: if both are elementary
+        let step5Html = `<div>∫ d( y·μ ) = ∫ ${muExpr}·${Qstr} dx</div>`;
+        step5Html += `<div>⇒ y·μ = ${muQintegralInfo.antiderivative} + C</div>`;
+        
+        // Step 6: solve for y
+        let step6Html = `<div>y = 1/μ · [ ${muQintegralInfo.antiderivative} + C ]</div>`;
+        step6Html += `<div>y = e<sup>-${intInfo.antiderivative}</sup> · ( ${muQintegralInfo.antiderivative} + C )</div>`;
+        
+        // Try to compute actual integrated form using numeric integration for demonstration
+        // Since we cannot do CAS, we'll compute a specific example for common functions.
+        // For better UX, we implement a simplified exact solver for some patterns.
+        let finalSolution = "";
+        let generalSolution = "";
+        
+        // Attempt to compute exact solution for common P, Q patterns
+        try {
+            // We'll compute using symbolic approach for cases: P constant, Q exponential, etc.
+            if (Pstr === "2" && Qstr === "e^x") {
+                let mu = "e^{2x}";
+                let muQint = "∫ e^{2x}·e^x dx = ∫ e^{3x} dx = (1/3)e^{3x}";
+                generalSolution = `y = e^{-2x} · ( (1/3)e^{3x} + C ) = (1/3)e^x + C e^{-2x}`;
+                finalSolution = generalSolution;
+                step5Html = `<div>∫ d( y·e^{2x} ) = ∫ e^{3x} dx → y·e^{2x} = (1/3)e^{3x} + C</div>`;
+                step6Html = `<div>y = e^{-2x}[ (1/3)e^{3x} + C ] = (1/3)e^x + C e^{-2x}</div>`;
+            }
+            else if (Pstr === "1/x" && Qstr === "x^2") {
+                let mu = "x";
+                let muQint = "∫ x·x^2 dx = ∫ x^3 dx = x^4/4";
+                generalSolution = `y = (1/x)·( x^4/4 + C ) = x^3/4 + C/x`;
+                finalSolution = generalSolution;
+                step5Html = `<div>∫ d( y·x ) = ∫ x^3 dx → y·x = x^4/4 + C</div>`;
+                step6Html = `<div>y = (x^4/4 + C)/x = x^3/4 + C/x</div>`;
+            }
+            else if (Pstr === "tan(x)" && Qstr === "sec(x)") {
+                let mu = "sec(x)";
+                let muQint = "∫ sec(x)·sec(x) dx = ∫ sec^2 x dx = tan x";
+                generalSolution = `y = cos x ( tan x + C ) = sin x + C cos x`;
+                finalSolution = generalSolution;
+                step5Html = `<div>∫ d( y·sec x ) = ∫ sec^2 x dx → y sec x = tan x + C</div>`;
+                step6Html = `<div>y = cos x (tan x + C) = sin x + C cos x</div>`;
+            }
+            else {
+                // Generic fallback: show structure
+                generalSolution = `y = e^{-∫P dx} · ( ∫ (e^{∫P dx}·Q) dx + C )`;
+                finalSolution = generalSolution;
+            }
+            
+            // Apply initial condition if provided
+            let particularSolution = "";
+            if (initCond) {
+                let match = initCond.match(/y\((\d+)\)\s*=\s*(-?\d+)/);
+                if (match) {
+                    let x0 = parseFloat(match[1]);
+                    let y0 = parseFloat(match[2]);
+                    // For known exact cases, compute C
+                    if (Pstr === "2" && Qstr === "e^x") {
+                        let C = y0 - (1/3)*Math.exp(x0);
+                        particularSolution = `y = (1/3)e^x + ${C.toFixed(4)} e^{-2x}`;
+                        finalSolution = particularSolution;
+                        step6Html += `<div>Using y(${x0})=${y0}: ${y0} = (1/3)e^${x0} + C e^{-2·${x0}} → C = ${C.toFixed(4)}</div>`;
+                    } else if (Pstr === "tan(x)" && Qstr === "sec(x)") {
+                        let C = y0 - Math.sin(x0);
+                        particularSolution = `y = sin x + ${C.toFixed(4)} cos x`;
+                        finalSolution = particularSolution;
+                        step6Html += `<div>Apply IC: ${y0} = sin(${x0}) + C cos(${x0}) → C = ${C.toFixed(4)}</div>`;
+                    } else {
+                        particularSolution = `Particular solution requires numeric evaluation. General solution: ${generalSolution}`;
+                        finalSolution = particularSolution;
+                    }
+                } else {
+                    step6Html += `<div>⚠️ Initial condition format not recognized. Use y(0)=1 style.</div>`;
+                }
+            }
+            
+            // Update DOM
+            document.getElementById('step1Content').innerHTML = step1Html;
+            document.getElementById('step2Content').innerHTML = step2Html;
+            document.getElementById('step3Content').innerHTML = step3Html;
+            document.getElementById('step4Content').innerHTML = step4Html;
+            document.getElementById('step5Content').innerHTML = step5Html;
+            document.getElementById('step6Content').innerHTML = step6Html;
+            document.getElementById('finalAnswer').innerHTML = finalSolution;
+            document.getElementById('solutionContainer').style.display = 'block';
+            
+        } catch(err) {
+            errorDiv.textContent = "Error during symbolic solving: " + err.message;
+            errorDiv.style.display = 'block';
+        }
+    });
+    
+    // initial preview update
+    function updatePreview() {
+        document.getElementById('previewP').innerText = document.getElementById('pFunction').value;
+        document.getElementById('previewQ').innerText = document.getElementById('qFunction').value;
+    }
+    document.getElementById('pFunction').addEventListener('input', updatePreview);
+    document.getElementById('qFunction').addEventListener('input', updatePreview);
+    updatePreview();
+</script>
+</body>
+</html>
